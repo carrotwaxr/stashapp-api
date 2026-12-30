@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # Major versions are upgraded by hand, one at a time. This holds back version
+  # updates only; security updates still arrive for any version.
+  # This repo has no CI: build and test a pull request locally before merging it.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      npm-runtime:
+        dependency-type: production
+        patterns: ["*"]
+      npm-dev:
+        dependency-type: development
+        patterns: ["*"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
